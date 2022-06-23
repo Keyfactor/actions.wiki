@@ -46,3 +46,20 @@ The three (3) screenshot images that appear in the usage section should be saved
 Any markdown in ./readme_source.md will be included after platform-specific markdown. This is still a required file. It is a good place to add any license information
 
 An optional readme-src/readme-pre.md may be included for markdown that will appear at the top of the file. 
+
+
+### Sample integration-manifest.json for PAM types
+```yaml
+{
+  "$schema": "https://keyfactor.github.io/integration-manifest-schema.json",
+  "integration_type": "pam",
+  "name": "PAM Integration Template",
+  "status": "prototype",
+  "description": "This project is meant to be a template to quickly build a basic integration product build. Currently in dev, a work in progress,",
+  "pamRegDLL":  "complete contents"
+}
+```
+
+Notes: 
+* integration_type must be set to pam
+* pamRegDLL must be defined as a string and can be any value. Normally this is the name of a dll or "complete contents"
