@@ -31,6 +31,8 @@ The top-level readme.md.tpl will include the readme_platform_pam.md if the follo
 1. integration-manifest.json contains the definition integration-type = pam
 1. integration-manifest.json contains the pamRegDLL property
 
+If both properties are not present, the default behavior is to include only the readme_source.md file
+
 The readme_platform_pam.md will include up to four (4) additional md files, one (1) of which is optional.  Additionally it is encouraged at this time to include 3 screenshots that appear in the Usage section of the readme.
 
 Required files/sections in the readme-src folder:
@@ -63,3 +65,51 @@ An optional readme-src/readme-pre.md may be included for markdown that will appe
 Notes: 
 * integration_type must be set to pam
 * pamRegDLL must be defined as a string and can be any value. Normally this is the name of a dll or "complete contents"
+
+## Universal Orchestrator Integrations
+The top-level readme.md.tpl will include the readme_platform_orchestrator.md as long as the integration-manifest.json contains:
+1. integration-type = orchestrator
+1. about property
+
+If both properties are not present, the default behavior is to include only the readme_source.md file
+
+The readme_platform_orchestrator.md includes a table of capabilities for the integration. Checkboxes will be displayed in the table when the associated boolean values are defined in the integration-manifest.json file.
+
+Additional sections of the readme will be abstracted for templating. Watch this wiki page for updated procedures.
+
+### Sample integration-manifest.json for Orchestrator types
+
+```yaml
+{
+  "$schema": "https://keyfactor.github.io/integration-manifest-schema.json",
+  "integration_type": "orchestrator",
+  "name": "Integration Template",
+  "status": "prototype",
+  "description": "This project is meant to be a template to quickly build a basic integration product build. Currently in dev, a work in progress,",
+  "about": {
+    "orchestrator": {
+      "win": {
+        "supportsCreateStore": true,
+        "supportsDiscovery": true,
+        "supportsManagementAdd": false,
+        "supportsManagementRemove": false,
+        "supportsReenrollment": true,
+        "supportsInventory": true,
+        "platformSupport": "Unused"
+      },
+      "linux": {
+        "supportsCreateStore": true,
+        "supportsDiscovery": false,
+        "supportsManagementAdd": false,
+        "supportsManagementRemove": false,
+        "supportsReenrollment": true,
+        "supportsInventory": true,
+        "platformSupport": "Unused"
+      }
+    }
+  }
+```
+
+Notes: 
+* integration_type must be set to orchestrator
+* about must exist - this helps to prevent failed builds for older projects
