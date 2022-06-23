@@ -5,7 +5,7 @@ The build process for our integrations is always evolving. This wiki will serve 
 
 ---
 
-## [Abstracted Readme.md file generation](../Readme.md-file-generation)
+## [Abstracted Readme.md file generation](../wiki/Readme.md-file-generation)
 
 The Readme.md file is now being generated using multiple templates. The templates used are dependent on the type of integration being built. The process is designed to be backward compatible so that older project that do not use the new template structure will still build correctly
 
